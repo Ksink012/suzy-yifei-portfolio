@@ -1,11 +1,13 @@
 html:has(.pixel-entrance) {
   scroll-padding-top: 0;
+  scrollbar-color: #777 #000;
 }
 .pixel-entrance {
+  --accent: #fff;
   height: 120dvh;
   position: relative;
-  background: #11151f;
-  color: #e5e8ee;
+  background: #171717;
+  color: #e9e9e9;
 }
 .pixel-stage {
   height: 100dvh;
@@ -33,7 +35,7 @@ html:has(.pixel-entrance) {
   z-index: 1;
 }
 .entrance-top a {
-  color: #a1acbc;
+  color: #aeaeae;
   letter-spacing: 0;
 }
 .entrance-top a:hover {
@@ -50,7 +52,7 @@ html:has(.pixel-entrance) {
   font-size: clamp(15px, 1.5vw, 22px);
   font-weight: 400;
   letter-spacing: -0.02em;
-  color: #b1b9c6;
+  color: #bbbbbb;
   position: absolute;
   top: 16%;
   pointer-events: none;
@@ -78,20 +80,20 @@ html:has(.pixel-entrance) {
   gap: 24px;
   font-family: monospace;
   font-size: 10px;
-  color: #8b98ac;
+  color: #9a9a9a;
   z-index: 1;
 }
 .pixel-interactions button {
   background: none;
   padding: 8px 0;
-  color: #d7dfec;
-  border-bottom: 1px solid #536078;
+  color: #e1e1e1;
+  border-bottom: 1px solid #646464;
   min-width: 40px;
 }
 .pixel-interactions button:hover,
 .pixel-interactions button[aria-pressed="true"] {
-  color: #ffab77;
-  border-color: #ffab77;
+  color: #b6b6b6;
+  border-color: #b6b6b6;
 }
 .enter-portfolio {
   position: absolute;
@@ -109,7 +111,7 @@ html:has(.pixel-entrance) {
 .enter-chevron {
   font-family: monospace;
   font-size: 24px;
-  color: #ffab77;
+  color: #b6b6b6;
   animation: pixel-nudge 2.4s steps(6) infinite;
 }
 .entrance-corner {
@@ -118,7 +120,7 @@ html:has(.pixel-entrance) {
   left: 5.3%;
   font: 9px monospace;
   letter-spacing: 0.12em;
-  color: #738096;
+  color: #838383;
 }
 .portfolio-shell {
   position: relative;
@@ -142,11 +144,11 @@ html:has(.pixel-entrance) {
   transform: rotate(-20deg);
 }
 .voxel-fallback span {
-  background: #dfe7f3;
-  box-shadow: 10px 10px #7582a1;
+  background: #e8e8e8;
+  box-shadow: 10px 10px #888888;
 }
 .voxel-fallback span:last-child {
-  background: #ff9059;
+  background: #a3a3a3;
 }
 @keyframes pixel-nudge {
   0%,
@@ -215,4 +217,27 @@ html:has(.pixel-entrance) {
   .enter-chevron {
     animation: none;
   }
+}
+
+.pixel-entrance,
+.pixel-stage {
+  background: #000;
+}
+.pixel-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+  z-index: 0;
+}
+.pixel-center {
+  z-index: 1;
+}
+.pixel-interactions button:hover,
+.pixel-interactions button[aria-pressed="true"],
+.enter-chevron {
+  color: #fff;
+  border-color: #fff;
 }

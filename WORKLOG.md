@@ -34,3 +34,10 @@
 - Removed the star from the name mark.
 - Browser verified at 1440 and 390 px: rendering, controls, scroll transition, no horizontal overflow, and no WebGL errors.
 - Reduced-motion preference disables autonomous movement; rendering pauses when the entrance is off screen or the document is hidden.
+
+## 2026-11-03 Monochrome particle entrance
+- User requested pure black and white with particle effects.
+- Removed hue from the entrance palette, lighting, controls and fallback.
+- Added orbital pixel particles, pointer repulsion, click bursts, and expansion response.
+- Particle motion shares the pause control and reduced-motion preference.
+- Desktop Chrome verified: black backdrop, grayscale object and visible particle field, expand/reassemble controls, no browser console errors. Screenshot had zero pixels with visible chroma (channel spread above 12).

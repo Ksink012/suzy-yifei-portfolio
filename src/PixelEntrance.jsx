@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Camera, Color, Mesh, Program, Renderer, Transform } from "ogl";
 import "./pixel-entrance.css";
+import PixelParticles from "./PixelParticles.jsx";
 
 const vertex = `
   attribute vec3 position;
@@ -23,7 +24,7 @@ const fragment = `
     float light = max(dot(normal, normalize(vec3(-0.5, 0.9, 1.0))), 0.0);
     light = floor(light * 4.0) / 4.0;
     float rim = max(dot(normal, normalize(vec3(1.0, -0.2, -0.5))), 0.0);
-    gl_FragColor = vec4(uColor * (0.43 + light * 0.65) + vec3(0.05, 0.07, 0.12) * rim, 1.0);
+    gl_FragColor = vec4(uColor * (0.43 + light * 0.65) + vec3(0.07) * rim, 1.0);
   }
 `;
 
@@ -37,6 +38,10 @@ export default function PixelEntrance({ lang }) {
     dragging: false,
     x: 0,
     y: 0,
+    pointerX: 0,
+    pointerY: 0,
+    pointerActive: false,
+    burst: 0,
   });
   const [expanded, setExpanded] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -70,11 +75,11 @@ export default function PixelEntrance({ lang }) {
     camera.position.set(0, 0, 13.5);
     const geometry = new Box(gl, { width: 0.48, height: 0.48, depth: 0.48 });
     const programs = [
-      "#dfe7f3",
-      "#9eaccd",
-      "#dce9c3",
-      "#ff9059",
-      "#f9c06a",
+      "#ffffff",
+      "#a0a0a0",
+      "#e0e0e0",
+      "#cccccc",
+      "#ffffff",
     ].map(
       (color) =>
         new Program(gl, {
@@ -106,7 +111,7 @@ export default function PixelEntrance({ lang }) {
               edge === 3 ? 2 : (x + y + z + 30) % 5 === 0 ? 1 : 0,
             );
         }
-    // A warm core contrasts with the pale, hollow outer structure.
+    // A bright grayscale core inside the hollow voxel structure.
     for (let x = -1; x <= 1; x++)
       for (let y = -1; y <= 1; y++)
         for (let z = -1; z <= 1; z++) {
@@ -202,7 +207,22 @@ export default function PixelEntrance({ lang }) {
       className="pixel-entrance"
       aria-label={zh ? "互动像素入场" : "Interactive pixel entrance"}
     >
-      <div className="pixel-stage">
+      <div
+        className="pixel-stage"
+        onPointerMove={(e) => {
+          const c = controls.current;
+          c.pointerX = e.clientX;
+          c.pointerY = e.clientY;
+          c.pointerActive = true;
+        }}
+        onPointerLeave={() => {
+          controls.current.pointerActive = false;
+        }}
+        onPointerDown={() => {
+          controls.current.burst += 1;
+        }}
+      >
+        <PixelParticles controls={controls} />
         <div className="entrance-top">
           <span>SUZY YIFEI LIU</span>
           <a href="#portfolio">{zh ? "直接进入" : "Skip intro"} ↗</a>
