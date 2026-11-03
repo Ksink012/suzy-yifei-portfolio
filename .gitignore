@@ -8,6 +8,9 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.tooling
+.sites-runtime
+site-source.zip
 dist
 dist-ssr
 *.local

@@ -1,0 +1,27 @@
+# PortfolioWeb 工作记录
+
+## 2026-11-03
+
+- 来源：YifeiL1122/PortfolioWeb，main 初始 Vite + React 模板。
+- 用户方向：设计 + 技术综合作品集。
+- 内容依据：GitHub 中 clientproject、DuckReader、Duckcup 的 README；不将计划功能写成已验证成果。
+- 用户补充 Ksink012/Portfolio，要求结合两个仓库；以旧站的 Suzy Yifei Liu 名称及设计作品图片，与新账号的技术项目整合。
+- 旧站项目说明多为 Lorem ipsum；仅依据标题、原作图片与真实 README 整理简介，不杜撰背景、指标、客户或本人职责。
+- 分歧统一记录于 F:\WORKspace\agent_disagreements.md；本次暂无新分歧。
+
+## Combined portfolio direction
+- Combine YifeiL1122/PortfolioWeb with Ksink012/Portfolio.
+- Display name: Suzy Yifei Liu, confirmed by the old portfolio.
+- 13 visual projects from the design archive, plus LUCA BUBU, DuckReader and Duckcup from the newer GitHub account.
+- Original images are preserved in their source repository; web copies are resized and encoded as WebP, with asset-provenance.json recording paths.
+- The old project pages contain placeholder prose. New descriptions are limited to titles and observable media; no invented outcomes or client claims.
+- Current GitHub account email is used for the contact link; old Instagram handle is preserved.
+
+## Verification
+- Vite production build passed.
+- Browser: 13 design projects and 3 technical projects verified.
+- Gallery next image and Escape close passed.
+- English and Chinese switching passed.
+- Responsive layouts checked at 390 and 1440 px, with no horizontal overflow.
+- No broken loaded images or browser console errors observed.
+- Site is owner-private by default; publication does not open public access.
