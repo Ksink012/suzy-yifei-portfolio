@@ -3,6 +3,7 @@ import "@fontsource/space-grotesk/400.css";
 import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/600.css";
 import "./portfolio.css";
+import PixelEntrance from "./PixelEntrance.jsx";
 
 const imgs = (name, n, start = 0) =>
   Array.from({ length: n }, (_, i) => `/work/${name}-${i + start}.webp`);
@@ -423,227 +424,227 @@ export default function Portfolio() {
       <a className="skip-link" href="#main">
         {lang === "zh" ? "跳到主要内容" : "Skip to content"}
       </a>
-      <header className="site-header">
-        <a href="#" className="wordmark" aria-label="Suzy Yifei Liu home">
-          suzy<span>liu</span>
-          <span className="logo-star" aria-hidden="true">
-            *
-          </span>
-        </a>
-        <nav aria-label={lang === "zh" ? "主导航" : "Main navigation"}>
-          <a href="#work">{t.work}</a>
-          <a href="#about">{t.about}</a>
-          <a href="#contact" className="contact-nav">
-            {t.contact}
-            <span aria-hidden="true">↗</span>
+      <PixelEntrance lang={lang} />
+      <div className="portfolio-shell" id="portfolio">
+        <header className="site-header">
+          <a href="#" className="wordmark" aria-label="Suzy Yifei Liu home">
+            suzy<span>liu</span>
           </a>
-          <button
-            className="language-switch"
-            aria-label={lang === "en" ? "切换到中文" : "Switch to English"}
-            onClick={() => setLang(lang === "en" ? "zh" : "en")}
-          >
-            {lang === "en" ? "中文" : "EN"}
-          </button>
-        </nav>
-      </header>
-      <main id="main">
-        <section className="hero" aria-labelledby="hero-heading">
-          <div className="hero-copy">
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h1 id="hero-heading">
-              {t.one}
-              <br />
-              <span>{t.two}</span>
-            </h1>
-            <p className="hero-description">{t.intro}</p>
-            <a href="#work" className="round-link">
-              <span className="circle-arrow" aria-hidden="true">
-                ↘
-              </span>
-              {t.explore}
+          <nav aria-label={lang === "zh" ? "主导航" : "Main navigation"}>
+            <a href="#work">{t.work}</a>
+            <a href="#about">{t.about}</a>
+            <a href="#contact" className="contact-nav">
+              {t.contact}
+              <span aria-hidden="true">↗</span>
             </a>
-          </div>
-          <div className="hero-art">
             <button
-              className="art-main"
-              onClick={() => setProject(visual[2])}
-              aria-label="Open Silken Fetters"
+              className="language-switch"
+              aria-label={lang === "en" ? "切换到中文" : "Switch to English"}
+              onClick={() => setLang(lang === "en" ? "zh" : "en")}
             >
-              <img
-                src="/work/silken-0.webp"
-                alt="Silken Fetters - photographic book cover"
-                fetchPriority="high"
-              />
+              {lang === "en" ? "中文" : "EN"}
             </button>
-            <button
-              className="art-letter"
-              onClick={() => setProject(visual[0])}
-              aria-label="Open Alphabet"
-            >
-              <img
-                src="/work/alphabet-0.webp"
-                alt="Alphabet - red typographic book cover"
-                fetchPriority="high"
-              />
-            </button>
-            <div className="art-note">
-              <span>Ideas take shape.</span>
-              <span>On paper. In code.</span>
+          </nav>
+        </header>
+        <main id="main">
+          <section className="hero" aria-labelledby="hero-heading">
+            <div className="hero-copy">
+              <p className="eyebrow">{t.eyebrow}</p>
+              <h1 id="hero-heading">
+                {t.one}
+                <br />
+                <span>{t.two}</span>
+              </h1>
+              <p className="hero-description">{t.intro}</p>
+              <a href="#work" className="round-link">
+                <span className="circle-arrow" aria-hidden="true">
+                  ↘
+                </span>
+                {t.explore}
+              </a>
             </div>
-          </div>
-        </section>
-        <section id="work" className="work-section">
-          <div className="section-heading reveal">
-            <div>
-              <p className="eyebrow">{t.selected}</p>
-              <h2>{t.heading}</h2>
+            <div className="hero-art">
+              <button
+                className="art-main"
+                onClick={() => setProject(visual[2])}
+                aria-label="Open Silken Fetters"
+              >
+                <img
+                  src="/work/silken-0.webp"
+                  alt="Silken Fetters - photographic book cover"
+                  fetchPriority="high"
+                />
+              </button>
+              <button
+                className="art-letter"
+                onClick={() => setProject(visual[0])}
+                aria-label="Open Alphabet"
+              >
+                <img
+                  src="/work/alphabet-0.webp"
+                  alt="Alphabet - red typographic book cover"
+                  fetchPriority="high"
+                />
+              </button>
+              <div className="art-note">
+                <span>Ideas take shape.</span>
+                <span>On paper. In code.</span>
+              </div>
             </div>
-            <div
-              className="filters"
-              aria-label={lang === "zh" ? "作品分类" : "Filter projects"}
-            >
-              {["all", "design", "code"].map((f) => (
-                <button
-                  key={f}
-                  className={filter === f ? "selected" : ""}
-                  aria-pressed={filter === f}
-                  onClick={() => setFilter(f)}
-                >
-                  {t[f]}
-                </button>
-              ))}
+          </section>
+          <section id="work" className="work-section">
+            <div className="section-heading reveal">
+              <div>
+                <p className="eyebrow">{t.selected}</p>
+                <h2>{t.heading}</h2>
+              </div>
+              <div
+                className="filters"
+                aria-label={lang === "zh" ? "作品分类" : "Filter projects"}
+              >
+                {["all", "design", "code"].map((f) => (
+                  <button
+                    key={f}
+                    className={filter === f ? "selected" : ""}
+                    aria-pressed={filter === f}
+                    onClick={() => setFilter(f)}
+                  >
+                    {t[f]}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-          {filter !== "code" && (
-            <>
-              <div className="work-grid">
-                {shown.map((p) => (
-                  <article key={p.id} className="work-item reveal">
+            {filter !== "code" && (
+              <>
+                <div className="work-grid">
+                  {shown.map((p) => (
+                    <article key={p.id} className="work-item reveal">
+                      <button
+                        className={`work-image work-${p.id}`}
+                        aria-label={`${lang === "zh" ? "查看" : "View"} ${p.name}`}
+                        onClick={() => setProject(p)}
+                      >
+                        <img
+                          src={p.images[0]}
+                          alt={`${p.name} - ${lang === "zh" ? p.zh : p.category}`}
+                          loading="lazy"
+                        />
+                        <span className="image-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      </button>
+                      <div className="work-caption">
+                        <div>
+                          <p>{lang === "zh" ? p.zh : p.category}</p>
+                          <h3>
+                            <button onClick={() => setProject(p)}>
+                              {p.name}
+                            </button>
+                          </h3>
+                        </div>
+                        <span aria-hidden="true">↗</span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                {filter === "all" && (
+                  <button
+                    className="archive-toggle text-link"
+                    aria-expanded={expanded}
+                    onClick={() => setExpanded(!expanded)}
+                  >
+                    {expanded ? t.less : t.more}
+                    <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+                  </button>
+                )}
+              </>
+            )}
+            {filter !== "design" && (
+              <div className="code-section">
+                <div className="code-heading reveal">
+                  <p className="eyebrow">{t.code}</p>
+                  <p>{t.codeLine}</p>
+                </div>
+                {technical.map((p) => (
+                  <article className="code-row reveal" key={p.id}>
                     <button
-                      className={`work-image work-${p.id}`}
+                      className={`code-emblem ${p.tone}`}
                       aria-label={`${lang === "zh" ? "查看" : "View"} ${p.name}`}
                       onClick={() => setProject(p)}
                     >
-                      <img
-                        src={p.images[0]}
-                        alt={`${p.name} - ${lang === "zh" ? p.zh : p.category}`}
-                        loading="lazy"
-                      />
-                      <span className="image-arrow" aria-hidden="true">
-                        ↗
-                      </span>
+                      <span aria-hidden="true">{p.symbol}</span>
                     </button>
-                    <div className="work-caption">
-                      <div>
-                        <p>{lang === "zh" ? p.zh : p.category}</p>
-                        <h3>
-                          <button onClick={() => setProject(p)}>
-                            {p.name}
-                          </button>
-                        </h3>
-                      </div>
-                      <span aria-hidden="true">↗</span>
+                    <div className="code-row-title">
+                      <p className="eyebrow">
+                        {lang === "zh" ? p.zh : p.category}
+                      </p>
+                      <h3>
+                        <button onClick={() => setProject(p)}>{p.name}</button>
+                      </h3>
                     </div>
+                    <p className="code-summary">
+                      {lang === "zh" ? p.cn : p.desc}
+                    </p>
+                    <button
+                      className="code-open"
+                      aria-label={`${lang === "zh" ? "查看" : "View"} ${p.name}`}
+                      onClick={() => setProject(p)}
+                    >
+                      ↗
+                    </button>
                   </article>
                 ))}
               </div>
-              {filter === "all" && (
-                <button
-                  className="archive-toggle text-link"
-                  aria-expanded={expanded}
-                  onClick={() => setExpanded(!expanded)}
+            )}
+          </section>
+          <section id="about" className="about-section reveal">
+            <div className="about-image">
+              <img
+                src="/work/keyboard-0.webp"
+                alt="Keyboard - a photographic study by Suzy Yifei Liu"
+                loading="lazy"
+              />
+            </div>
+            <div className="about-copy">
+              <p className="eyebrow">{t.aboutLabel}</p>
+              <h2>{t.aboutHeading}</h2>
+              <p>{t.bio}</p>
+              <p className="muted">{t.bioMore}</p>
+              <div className="about-links">
+                <a
+                  href="https://github.com/YifeiL1122"
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  {expanded ? t.less : t.more}
-                  <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-                </button>
-              )}
-            </>
-          )}
-          {filter !== "design" && (
-            <div className="code-section">
-              <div className="code-heading reveal">
-                <p className="eyebrow">{t.code}</p>
-                <p>{t.codeLine}</p>
+                  GitHub ↗
+                </a>
+                <a
+                  href="https://www.instagram.com/liu_s012/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Instagram ↗
+                </a>
               </div>
-              {technical.map((p) => (
-                <article className="code-row reveal" key={p.id}>
-                  <button
-                    className={`code-emblem ${p.tone}`}
-                    aria-label={`${lang === "zh" ? "查看" : "View"} ${p.name}`}
-                    onClick={() => setProject(p)}
-                  >
-                    <span aria-hidden="true">{p.symbol}</span>
-                  </button>
-                  <div className="code-row-title">
-                    <p className="eyebrow">
-                      {lang === "zh" ? p.zh : p.category}
-                    </p>
-                    <h3>
-                      <button onClick={() => setProject(p)}>{p.name}</button>
-                    </h3>
-                  </div>
-                  <p className="code-summary">
-                    {lang === "zh" ? p.cn : p.desc}
-                  </p>
-                  <button
-                    className="code-open"
-                    aria-label={`${lang === "zh" ? "查看" : "View"} ${p.name}`}
-                    onClick={() => setProject(p)}
-                  >
-                    ↗
-                  </button>
-                </article>
-              ))}
             </div>
-          )}
-        </section>
-        <section id="about" className="about-section reveal">
-          <div className="about-image">
-            <img
-              src="/work/keyboard-0.webp"
-              alt="Keyboard - a photographic study by Suzy Yifei Liu"
-              loading="lazy"
-            />
-          </div>
-          <div className="about-copy">
-            <p className="eyebrow">{t.aboutLabel}</p>
-            <h2>{t.aboutHeading}</h2>
-            <p>{t.bio}</p>
-            <p className="muted">{t.bioMore}</p>
-            <div className="about-links">
-              <a
-                href="https://github.com/YifeiL1122"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href="https://www.instagram.com/liu_s012/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Instagram ↗
+          </section>
+          <section id="contact" className="contact-section reveal">
+            <p className="eyebrow">{t.contactLabel}</p>
+            <div className="contact-layout">
+              <h2>{t.contactHeading}</h2>
+              <a className="contact-button" href="mailto:yifeil29@uw.edu">
+                <span>{t.email}</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
-          </div>
-        </section>
-        <section id="contact" className="contact-section reveal">
-          <p className="eyebrow">{t.contactLabel}</p>
-          <div className="contact-layout">
-            <h2>{t.contactHeading}</h2>
-            <a className="contact-button" href="mailto:yifeil29@uw.edu">
-              <span>{t.email}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </section>
-      </main>
-      <footer>
-        <span>© {new Date().getFullYear()} Suzy Yifei Liu</span>
-        <span>{t.footer}</span>
-        <a href="#">{t.top}</a>
-      </footer>
+          </section>
+        </main>
+        <footer>
+          <span>© {new Date().getFullYear()} Suzy Yifei Liu</span>
+          <span>{t.footer}</span>
+          <a href="#">{t.top}</a>
+        </footer>
+      </div>
       {project && (
         <Project
           key={project.id}

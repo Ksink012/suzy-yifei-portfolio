@@ -25,3 +25,12 @@
 - Responsive layouts checked at 390 and 1440 px, with no horizontal overflow.
 - No broken loaded images or browser console errors observed.
 - Site is owner-private by default; publication does not open public access.
+
+## 2026-11-03 Interactive pixel entrance
+- Added a real WebGL voxel sculpture using the existing OGL dependency.
+- Low-resolution framebuffer, nearest-neighbor pixels, and quantized face lighting create the 8-bit style.
+- Pointer and keyboard rotation; expand/reassemble and pause/play controls.
+- Native upward scrolling brings the existing portfolio over the entrance; vertical touch scrolling remains enabled.
+- Removed the star from the name mark.
+- Browser verified at 1440 and 390 px: rendering, controls, scroll transition, no horizontal overflow, and no WebGL errors.
+- Reduced-motion preference disables autonomous movement; rendering pauses when the entrance is off screen or the document is hidden.
