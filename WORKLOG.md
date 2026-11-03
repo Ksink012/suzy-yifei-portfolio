@@ -41,3 +41,11 @@
 - Added orbital pixel particles, pointer repulsion, click bursts, and expansion response.
 - Particle motion shares the pause control and reduced-motion preference.
 - Desktop Chrome verified: black backdrop, grayscale object and visible particle field, expand/reassemble controls, no browser console errors. Screenshot had zero pixels with visible chroma (channel spread above 12).
+
+## 2026-11-03 Project-first homepage
+- User confirmed T-Mobile was a student-team collaboration with T-Mobile; their role was UI/UX and user-flow mapping.
+- Prioritized T-Mobile as the first featured case, followed by the three existing interactive projects and a secondary visual archive.
+- Added original-prototype screenshots captured from TADTBD/ad-generator-simple.html with demonstration copy.
+- Referenced TADTBD and TADRANKING as team-project implementations; no sole-authorship or unverified outcome claims.
+- Added CONTENT_NEEDED.md listing original design artifacts, timeline, team details, and results/demo materials still needed.
+- Verified the project-first ordering, T-Mobile case facts, two source links, project modal and Escape return, all 13 archived works through filtering, Chinese localization, and 390 px viewport without horizontal overflow. Browser console had no errors.
