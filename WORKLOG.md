@@ -49,3 +49,11 @@
 - Referenced TADTBD and TADRANKING as team-project implementations; no sole-authorship or unverified outcome claims.
 - Added CONTENT_NEEDED.md listing original design artifacts, timeline, team details, and results/demo materials still needed.
 - Verified the project-first ordering, T-Mobile case facts, two source links, project modal and Escape return, all 13 archived works through filtering, Chinese localization, and 390 px viewport without horizontal overflow. Browser console had no errors.
+
+## 2026-11-03 Full T-Mobile project record
+- Read supplied Feishu tracking document and original FigJam; reviewed final integrated prototype homepage and interface assets.
+- Updated role with documented Bidding UX & Merchant Dashboard ownership and Fall 2025 - Winter 2026 timeline.
+- Added four-stage timeline, six-step service flow, six original images with bilingual captions, final prototype and demo links.
+- Excluded test credentials, planned sample sizes and unverified commercial metrics. Dashboard values explicitly identified as prototype data.
+- Recorded source provenance in T_MOBILE_CASE_SOURCES.md and refreshed CONTENT_NEEDED.md.
+- Browser verified Chinese and English, six-image gallery/captions, four source links, Escape close, 390 px single-column responsive flow without page overflow, and no console errors.

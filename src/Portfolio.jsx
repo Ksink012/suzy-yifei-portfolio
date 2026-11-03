@@ -333,6 +333,13 @@ function Project({ item, lang, onClose }) {
                 alt={`${item.name} - ${index + 1}`}
               />
             </div>
+            {item.imageCaptions?.[index] && (
+              <p className="gallery-caption" aria-live="polite">
+                {lang === "zh"
+                  ? item.imageCaptions[index].zh
+                  : item.imageCaptions[index].en}
+              </p>
+            )}
             <div className="gallery-controls">
               <button
                 onClick={() => move(-1)}
@@ -381,6 +388,52 @@ function Project({ item, lang, onClose }) {
           </div>
         )}
 
+        {item.timeline && (
+          <section
+            className="case-process"
+            aria-labelledby="case-timeline-title"
+          >
+            <p className="eyebrow">
+              01 / {lang === "zh" ? "项目过程" : "PROJECT PROCESS"}
+            </p>
+            <h3 id="case-timeline-title">
+              {lang === "zh" ? "从探索到交付" : "From exploration to delivery"}
+            </h3>
+            <ol className="case-timeline">
+              {item.timeline.map((step) => (
+                <li key={step.title}>
+                  <span>{lang === "zh" ? step.zhDate : step.date}</span>
+                  <h4>{lang === "zh" ? step.zhTitle : step.title}</h4>
+                  <p>{lang === "zh" ? step.zhBody : step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {item.workflow && (
+          <section className="case-process" aria-labelledby="case-flow-title">
+            <p className="eyebrow">
+              02 / {lang === "zh" ? "服务流程" : "SERVICE FLOW"}
+            </p>
+            <h3 id="case-flow-title">
+              {lang === "zh"
+                ? "连接商家、屏幕与消费者"
+                : "Connecting merchants, screens, and customers"}
+            </h3>
+            <ol className="case-workflow">
+              {item.workflow.map((step, i) => (
+                <li key={step.title}>
+                  <span>
+                    {String(i + 1).padStart(2, "0")} /{" "}
+                    {lang === "zh" ? step.zhActor : step.actor}
+                  </span>
+                  <h4>{lang === "zh" ? step.zhTitle : step.title}</h4>
+                  <p>{lang === "zh" ? step.zhBody : step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
         {item.caseStudy && (
           <div className="case-study">
             {item.caseStudy.map((section) => (
@@ -401,7 +454,7 @@ function Project({ item, lang, onClose }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                {link.label} ↗
+                {lang === "zh" && link.zhLabel ? link.zhLabel : link.label} ↗
               </a>
             ))}
           </div>
