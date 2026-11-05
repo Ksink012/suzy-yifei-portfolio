@@ -75,3 +75,13 @@
 - Preserved magenta, black-and-white entrance and other portfolio sections. Reduced-motion preference presents a static expanded layout. No wheel capture or scroll hijacking.
 - Browser tested desktop and 390 px through start, middle and service phases; adjusted timing to avoid text over gateway and removed city crop borders.
 - Final browser checks: no console errors or page overflow; case CTA opens original full-color poster, Escape returns, English content switches correctly.
+
+## 2026-11-05 Research-led portfolio refinement
+- Researched first-party Dennis Snellenberg, Rauno Freiberg and Lusion sites before implementation. Evidence, visual-loading limitations, audit and implementation decisions are recorded in DESIGN_RESEARCH.md.
+- Replaced generic hero copy with personal-name typography and a concise description of actual work. Retained existing wordmark and navigation labels.
+- Enlarged original Alphabet, Keyboard and Silken Fetters assets into distinct editorial compositions; preserved all 13 works in expanded archive.
+- Replaced three equal technical cards with a compact experiment index, preserving descriptions, detail views and source URLs.
+- Shortened T-Mobile scroll duration while retaining gateway/city/offer layers and original magenta. Full poster remains in case details.
+- Simplified about/contact content and shared typography, spacing, neutrals and metadata. Removed hidden-on-entry section behavior. Kept static content readable without an animation reveal.
+- Browser checks passed at desktop and 390 px: archive expands to 13, visual filter hides code index, all three technical source URLs match, T-Mobile opens original poster with four source links, gallery advances, Escape closes, language changes and email URL are correct, no page overflow or console errors observed.
+- Preflight: native CSS + existing React/Motion/OGL stack, no new design-system mix, stock imagery, fabricated screens or metrics. Existing user-requested dark entrance and T-Mobile accent/story are preserved exceptions to generic palette guidance.

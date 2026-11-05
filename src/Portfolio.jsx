@@ -5,6 +5,7 @@ import "@fontsource/space-grotesk/600.css";
 import "./portfolio.css";
 import PixelEntrance from "./PixelEntrance.jsx";
 import ProjectShowcase from "./ProjectShowcase.jsx";
+import "./editorial.css";
 
 const imgs = (name, n, start = 0) =>
   Array.from({ length: n }, (_, i) => `/work/${name}-${i + start}.webp`);
@@ -219,14 +220,14 @@ const translations = {
     less: "Show selected work",
     codeLine: "Turning curiosity into things you can use.",
     aboutLabel: "A little about me",
-    aboutHeading: "Thinking in images.\nLearning by making.",
-    bio: "I’m Suzy Yifei Liu. My practice moves between visual communication and technology: books, typography, photography, and interactive tools. I’m interested in how an idea changes when it becomes something people can see, touch, or use.",
+    aboutHeading: "A visual designer.\nA hands-on builder.",
+    bio: "My work spans UI/UX, visual communication, and creative technology. In a student-team collaboration with T-Mobile, I worked on UI/UX and user-flow mapping for a local advertising service.",
     bioMore:
-      "This collection brings together my design archive and my more recent experiments in code.",
-    contactLabel: "Have something in mind?",
-    contactHeading: "Let’s make\nsomething interesting.",
+      "My visual archive includes books, typography, and photography. Alongside it, I build small tools to explore how an interface works in practice.",
+    contactLabel: "CONTACT",
+    contactHeading: "Let’s talk.",
     email: "Email me",
-    footer: "Designed with curiosity. Built with code.",
+    footer: "Design & technology",
     top: "Back to top ↑",
     source: "View source",
     close: "Close project",
@@ -254,13 +255,14 @@ const translations = {
     less: "收起为精选作品",
     codeLine: "将好奇心写成可以使用的工具。",
     aboutLabel: "关于我",
-    aboutHeading: "以图像思考。\n在创作中学习。",
-    bio: "我是 Suzy Yifei Liu。我的创作在视觉传达与技术之间展开：书籍、字体、摄影，以及交互工具。我关注一个想法如何变成人们能看见、触摸或使用的作品。",
-    bioMore: "这里汇集了我过去的设计创作，以及近年的代码与交互探索。",
-    contactLabel: "有想一起做的事？",
-    contactHeading: "一起做点\n有意思的作品。",
+    aboutHeading: "我是 Suzy，\n做设计，也动手实现。",
+    bio: "我的工作横跨 UI/UX、视觉传达和创意技术。在学生团队与 T-Mobile 的合作项目中，我负责 UI/UX 设计与用户流程梳理。",
+    bioMore:
+      "我的视觉创作包括书籍、字体与摄影。我也制作小工具，在实际使用中探索界面与交互。",
+    contactLabel: "联系",
+    contactHeading: "聊聊你的想法。",
     email: "发邮件给我",
-    footer: "以好奇心设计，以代码构建。",
+    footer: "设计与技术",
     top: "回到顶部 ↑",
     source: "查看源项目",
     close: "关闭作品",
@@ -536,20 +538,6 @@ export default function Portfolio() {
       /* Optional persistence. */
     }
   }, [lang]);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            observer.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.05 },
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -584,16 +572,15 @@ export default function Portfolio() {
             visual={visual}
             onProject={setProject}
           />
-          <section id="about" className="about-section reveal">
+          <section id="about" className="about-section">
             <div className="about-image">
               <img
-                src="/work/keyboard-0.webp"
-                alt="Keyboard - a photographic study by Suzy Yifei Liu"
+                src="/work/keyboard-1.webp"
+                alt="Detail from Keyboard, a photographic study by Suzy Yifei Liu"
                 loading="lazy"
               />
             </div>
             <div className="about-copy">
-              <p className="eyebrow">{t.aboutLabel}</p>
               <h2>{t.aboutHeading}</h2>
               <p>{t.bio}</p>
               <p className="muted">{t.bioMore}</p>
@@ -615,12 +602,11 @@ export default function Portfolio() {
               </div>
             </div>
           </section>
-          <section id="contact" className="contact-section reveal">
-            <p className="eyebrow">{t.contactLabel}</p>
+          <section id="contact" className="contact-section">
             <div className="contact-layout">
               <h2>{t.contactHeading}</h2>
               <a className="contact-button" href="mailto:yifeil29@uw.edu">
-                <span>{t.email}</span>
+                <span>yifeil29@uw.edu</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>

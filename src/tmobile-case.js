@@ -16,8 +16,8 @@ export const tmobileProject = {
   ],
   imageCaptions: [
     {
-      en: "From Router to Revenue — final project poster, showing the physical gateway, advertising pipeline, business model, and validation summary.",
-      zh: "From Router to Revenue — 项目最终海报，汇总实体网关、广告部署链路、商业模式与验证内容。",
+      en: "From Router to Revenue: final project poster, showing the physical gateway, advertising pipeline, business model, and validation summary.",
+      zh: "From Router to Revenue: 项目最终海报，汇总实体网关、广告部署链路、商业模式与验证内容。",
     },
     {
       en: "Original team FigJam: platform, gateway, database, and coupon journey.",
@@ -36,7 +36,7 @@ export const tmobileProject = {
       zh: "广告创作流程中的优惠券预览。",
     },
     {
-      en: "Campaign targeting and scheduling — one supporting interface in the system.",
+      en: "Campaign targeting and scheduling: one supporting interface in the system.",
       zh: "广告地区与时段设置，属于整体系统的一个界面环节。",
     },
     {

@@ -1,8 +1,60 @@
 import { useState } from "react";
 import "./project-showcase.css";
-
 import TMobileStory from "./TMobileStory";
 export { tmobileProject } from "./tmobile-case";
+
+function Artwork({ project, index, lang, onProject }) {
+  const zh = lang === "zh";
+  const composition =
+    project.id === "alphabet"
+      ? "print-pair"
+      : project.id === "silken"
+        ? "book-spread"
+        : "single-art";
+  return (
+    <article className={`artwork artwork-${project.id}`}>
+      <button
+        className={`artwork-media ${composition}`}
+        onClick={() => onProject(project)}
+        aria-label={`${zh ? "查看" : "View"} ${project.name}`}
+      >
+        <img
+          src={project.id === "silken" ? project.images[2] : project.images[0]}
+          alt={project.name}
+          loading="lazy"
+        />
+        {project.id === "alphabet" && (
+          <img
+            src={project.images[1]}
+            alt={zh ? "Alphabet 蓝色封面" : "Alphabet blue cover"}
+            loading="lazy"
+          />
+        )}
+        {project.id === "silken" && (
+          <img
+            src={project.images[0]}
+            alt={zh ? "Silken Fetters 封面" : "Silken Fetters cover"}
+            loading="lazy"
+          />
+        )}
+        <span className="artwork-open" aria-hidden="true">
+          ↗
+        </span>
+      </button>
+      <div className="artwork-caption">
+        <span className="work-number">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <h3>
+            <button onClick={() => onProject(project)}>{project.name}</button>
+          </h3>
+          <p>{zh ? project.zh : project.category}</p>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function ProjectShowcase({
   lang,
@@ -14,27 +66,37 @@ export default function ProjectShowcase({
   const [expanded, setExpanded] = useState(false);
   const zh = lang === "zh";
   const text = (en, cn) => (zh ? cn : en);
-  const designs = expanded || filter === "design" ? visual : visual.slice(0, 4);
+  const selected = [visual[0], visual[1], visual[2]];
+  const designs = expanded || filter === "design" ? visual : selected;
   return (
     <>
-      <section className="project-intro" aria-labelledby="hero-heading">
-        <p className="eyebrow">SUZY YIFEI LIU / DESIGN & TECHNOLOGY</p>
-        <h1 id="hero-heading">
-          {text(
-            "From user flows to working experiences.",
-            "从用户流程，到可以使用的体验。",
-          )}
-        </h1>
-        <p>
-          {text(
-            "Selected projects in UI/UX, interaction, and creative technology.",
-            "UI/UX、交互与创意技术项目选集。",
-          )}
-        </p>
+      <section className="identity" aria-labelledby="hero-heading">
+        <h1 id="hero-heading">Suzy Yifei Liu</h1>
+        <div className="identity-bottom">
+          <p className="identity-practice">
+            UI/UX.
+            <br />
+            {text("Visual design.", "视觉设计。 ")}
+            <br />
+            {text("Creative technology.", "创意技术。")}
+          </p>
+          <p className="identity-description">
+            {text(
+              "I design user flows, interfaces, and visual stories, and build tools to explore how they work.",
+              "我设计用户流程、界面与视觉叙事，也用代码制作工具，探索它们如何真正运作。",
+            )}
+          </p>
+          <a className="identity-jump" href="#work">
+            {text("Selected work", "精选作品")}
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </section>
       <section id="work" className="project-showcase">
         <div className="showcase-header">
-          <h2>{text("Selected projects", "精选项目")}</h2>
+          <div className="section-index">
+            <h2>{text("Selected work", "精选作品")}</h2>
+          </div>
           <div className="filters" aria-label={text("Filter work", "作品分类")}>
             {[
               ["all", "All work", "全部"],
@@ -53,87 +115,108 @@ export default function ProjectShowcase({
           </div>
         </div>
         {filter !== "design" && (
-          <>
-            <TMobileStory lang={lang} onProject={onProject} />
-            <div className="project-list-label">
-              <h3>{text("More projects", "更多项目")}</h3>
-              <p>
-                {text(
-                  "Tools and experiences built around everyday tasks.",
-                  "围绕具体使用需求展开的工具与体验。",
-                )}
-              </p>
-            </div>
-            <div className="selected-project-grid">
-              {technical.map((p) => (
-                <article className="selected-project" key={p.id}>
-                  <div className="selected-project-top">
-                    <p className="eyebrow">{zh ? p.zh : p.category}</p>
-                    <span aria-hidden="true">{p.symbol}</span>
-                  </div>
-                  <h3>{p.name}</h3>
-                  <p>{zh ? p.cn : p.desc}</p>
-                  <div className="project-tech">
-                    {p.stack.map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
-                  </div>
-                  <button className="text-link" onClick={() => onProject(p)}>
-                    {text("View project", "查看项目")}
-                    <span aria-hidden="true">↗</span>
-                  </button>
-                </article>
-              ))}
-            </div>
-          </>
+          <TMobileStory lang={lang} onProject={onProject} />
         )}
         {filter !== "code" && (
-          <section className="visual-archive" aria-labelledby="archive-title">
-            <div className="archive-header">
+          <section
+            className="visual-archive editorial-archive"
+            id="visual-archive"
+            aria-labelledby="archive-title"
+          >
+            <div className="editorial-heading">
               <div>
                 <p className="eyebrow">
-                  {text("Visual archive", "视觉作品档案")}
+                  {text("VISUAL COMMUNICATION", "视觉传达")}
                 </p>
                 <h2 id="archive-title">
-                  {text("Type, image & material.", "字体、图像与材料。")}
+                  {text("On paper.", "纸上，")}
+                  <br />
+                  <span>{text("In pictures.", "图像中。")}</span>
                 </h2>
               </div>
               <p>
                 {text(
-                  "Earlier explorations in visual communication, books, and photography.",
-                  "视觉传达、书籍与摄影创作。",
+                  "Books, photographic studies, and experiments with type. A selection from my visual practice.",
+                  "书籍、摄影与字体实验，来自我的视觉设计创作。",
                 )}
               </p>
             </div>
-            <div className="archive-grid">
-              {designs.map((p) => (
-                <article key={p.id}>
-                  <button
-                    className={`archive-image archive-${p.id}`}
-                    onClick={() => onProject(p)}
-                    aria-label={`${text("View", "查看")} ${p.name}`}
-                  >
-                    <img src={p.images[0]} alt={p.name} loading="lazy" />
-                  </button>
-                  <p>{zh ? p.zh : p.category}</p>
-                  <h3>
-                    <button onClick={() => onProject(p)}>{p.name}</button>
-                  </h3>
-                </article>
+            <div
+              className={`artwork-grid ${expanded || filter === "design" ? "artwork-grid-expanded" : ""}`}
+            >
+              {designs.map((p, i) => (
+                <Artwork
+                  project={p}
+                  index={i}
+                  lang={lang}
+                  onProject={onProject}
+                  key={p.id}
+                />
               ))}
             </div>
             {filter === "all" && (
               <button
-                className="archive-toggle text-link"
+                className="archive-expand"
                 aria-expanded={expanded}
                 onClick={() => setExpanded(!expanded)}
               >
-                {expanded
-                  ? text("Show selected works", "收起为精选作品")
-                  : text("Explore the visual archive", "展开视觉作品档案")}
+                <span>
+                  {expanded
+                    ? text("Back to selected works", "收起为精选作品")
+                    : text(
+                        `Explore all ${visual.length} works`,
+                        `查看全部 ${visual.length} 件作品`,
+                      )}
+                </span>
                 <span aria-hidden="true">{expanded ? "−" : "+"}</span>
               </button>
             )}
+          </section>
+        )}
+        {filter !== "design" && (
+          <section
+            className="experiment-index"
+            aria-labelledby="experiment-title"
+          >
+            <div className="experiment-heading">
+              <div className="section-index">
+                <h2 id="experiment-title">
+                  {text("Built in code", "用代码实现")}
+                </h2>
+              </div>
+              <p>
+                {text(
+                  "Small tools and ongoing explorations.",
+                  "一些小工具与持续进行的探索。",
+                )}
+              </p>
+            </div>
+            <div>
+              {technical.map((p, i) => (
+                <article className="experiment-row" key={p.id}>
+                  <span className="work-number">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="experiment-name">
+                    <h3>
+                      <button onClick={() => onProject(p)}>{p.name}</button>
+                    </h3>
+                    <p>{zh ? p.zh : p.category}</p>
+                  </div>
+                  <div className="experiment-description">
+                    <p>{zh ? p.cn : p.desc}</p>
+                    <span>{p.stack.join(" / ")}</span>
+                  </div>
+                  <button
+                    className="experiment-open"
+                    onClick={() => onProject(p)}
+                    aria-label={`${text("View project", "查看项目")} ${p.name}`}
+                  >
+                    ↗
+                  </button>
+                </article>
+              ))}
+            </div>
           </section>
         )}
       </section>

@@ -229,7 +229,7 @@ export default function PixelEntrance({ lang }) {
         </div>
         <div className="pixel-center">
           <p className="pixel-title">
-            {zh ? "想法，不止一个维度。" : "Ideas have dimensions."}
+            {zh ? "从互动开始。" : "Start with an interaction."}
           </p>
           <div
             ref={host}
