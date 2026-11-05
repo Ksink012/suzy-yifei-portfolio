@@ -57,3 +57,10 @@
 - Excluded test credentials, planned sample sizes and unverified commercial metrics. Dashboard values explicitly identified as prototype data.
 - Recorded source provenance in T_MOBILE_CASE_SOURCES.md and refreshed CONTENT_NEEDED.md.
 - Browser verified Chinese and English, six-image gallery/captions, four source links, Escape close, 390 px single-column responsive flow without page overflow, and no console errors.
+
+## 2026-11-05 Final poster and system-first presentation
+- Recovered actual Winter Week 10 Poster final: From Router to Revenue (651 x 758).
+- Replaced featured UI screenshot with full uncropped project poster; gallery opens on poster, dashboard is last.
+- Added system composition summary before gallery; restored homepage role to UI/UX and user-flow mapping.
+- Preserved monochrome homepage treatment and original poster colors in detail view.
+- Verified browser: poster is first, dashboard last, six system modules, no console errors; 390 px poster keeps original aspect ratio without horizontal overflow; Chinese switch and Escape close pass.

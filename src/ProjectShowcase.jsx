@@ -62,10 +62,7 @@ export default function ProjectShowcase({
                 <h3>
                   T-Mobile
                   <span>
-                    {text(
-                      "Local advertising on 5G gateways",
-                      "5G 网关上的本地广告体验",
-                    )}
+                    {text("From Router to Revenue", "从家庭网关到本地广告服务")}
                   </span>
                 </h3>
                 <p>
@@ -91,22 +88,22 @@ export default function ProjectShowcase({
                 </button>
               </div>
               <button
-                className="featured-screen"
+                className="featured-screen featured-poster"
                 onClick={() => onProject(tmobileProject)}
                 aria-label={text("Open T-Mobile project", "打开 T-Mobile 项目")}
               >
                 <img
-                  src="/work/tmobile/bidding.webp"
+                  src="/work/tmobile/final-project-poster.webp"
                   alt={text(
-                    "Campaign setup in the final integrated T-Ads prototype",
-                    "最终集成 T-Ads 原型的广告计划设置界面",
+                    "From Router to Revenue — final project overview poster",
+                    "From Router to Revenue 项目最终总览海报",
                   )}
                   fetchPriority="high"
                 />
                 <span className="screen-caption">
                   {text(
-                    "Campaign setup / Integrated prototype",
-                    "广告计划设置 / 集成原型",
+                    "Final project poster / System overview",
+                    "最终项目海报 / 系统总览",
                   )}
                 </span>
               </button>

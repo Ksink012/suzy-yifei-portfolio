@@ -21,3 +21,8 @@ Read the outline and overlapping weekly sections from Fall Studio I and Winter S
 - [Earlier code](https://github.com/YifeiL1122/TADTBD): accessible. Final GIX-Luyao/final-codebase-tad-tbd returned 404 through connected GitHub and is not published as a case link.
 
 Test credentials from the tracking document are excluded from published content and this record.
+
+## 2026-11-05 Final poster
+- Winter Week 10, Poster final, inline image BlqAbgzRqoGpNMxVIapckBU2nEd.
+- Original downloaded image: 651 x 758, From Router to Revenue. Stored as final-project-poster.webp; no reconstruction or upscaling.
+- Poster defines the overall system: ad placement/pricing, ad generation, bidding, content review, gateway delivery, feedback. Dashboard remains a supporting component.

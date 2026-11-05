@@ -6,38 +6,51 @@ export const tmobileProject = {
   desc: "A student-team collaboration with T-Mobile exploring a local advertising service for small and medium businesses, delivered through 5G Home Internet gateway screens.",
   cn: "学生团队与 T-Mobile 合作，探索面向本地中小商家的广告服务，将广告从商家平台送达 5G 家庭网关屏幕。",
   images: [
-    "/work/tmobile/bidding.webp",
+    "/work/tmobile/final-project-poster.webp",
     "/work/tmobile/flow-source.webp",
-    "/work/tmobile/dashboard.webp",
     "/work/tmobile/poster.webp",
     "/work/tmobile/qrcode.webp",
     "/work/tmobile/coupon.webp",
+    "/work/tmobile/bidding.webp",
+    "/work/tmobile/dashboard.webp",
   ],
   imageCaptions: [
     {
-      en: "Campaign setup: location and time selection in the integrated prototype.",
-      zh: "集成原型中的广告计划设置：选择地区与投放时段。",
+      en: "From Router to Revenue — final project poster, showing the physical gateway, advertising pipeline, business model, and validation summary.",
+      zh: "From Router to Revenue — 项目最终海报，汇总实体网关、广告部署链路、商业模式与验证内容。",
     },
     {
-      en: "Original team FigJam: mapping the platform, gateway, database, and coupon journey.",
-      zh: "团队原始 FigJam：梳理平台、网关、数据库与优惠券之间的流程。",
+      en: "Original team FigJam: platform, gateway, database, and coupon journey.",
+      zh: "团队原始 FigJam：平台、网关、数据库与优惠券流程。",
     },
     {
-      en: "Merchant campaign dashboard. Values shown are prototype sample data.",
-      zh: "商家广告计划看板，画面中的数值为原型演示数据。",
+      en: "Ad creation: promotion content and a live poster preview.",
+      zh: "广告创作模块：促销内容与海报实时预览。",
     },
     {
-      en: "Ad creation: brand details, promotion content, and a live poster preview.",
-      zh: "广告创作：品牌信息、促销内容和海报实时预览。",
+      en: "QR codes connect the gateway screen to customer actions.",
+      zh: "二维码将网关屏幕与消费者的后续操作连接起来。",
     },
     {
-      en: "QR-code step connecting an on-screen ad to a customer's next action.",
-      zh: "通过二维码，将屏幕上的广告连接到消费者的后续操作。",
-    },
-    {
-      en: "Coupon preview within the ad-creation workflow.",
+      en: "Coupon preview in the ad-creation workflow.",
       zh: "广告创作流程中的优惠券预览。",
     },
+    {
+      en: "Campaign targeting and scheduling — one supporting interface in the system.",
+      zh: "广告地区与时段设置，属于整体系统的一个界面环节。",
+    },
+    {
+      en: "Supporting detail: merchant dashboard. Values are prototype sample data.",
+      zh: "辅助细节：商家看板，数值为原型演示数据。",
+    },
+  ],
+  composition: [
+    { en: "Ad placement & pricing", zh: "广告位与定价" },
+    { en: "Ad generation", zh: "广告生成" },
+    { en: "Automated bidding", zh: "自动竞价" },
+    { en: "Content review", zh: "内容审核" },
+    { en: "Gateway delivery", zh: "网关投放" },
+    { en: "Monitoring & feedback", zh: "监测与反馈" },
   ],
   url: "https://tadsintegration.web.app/",
   sources: [
@@ -66,8 +79,8 @@ export const tmobileProject = {
     {
       label: "My role",
       zhLabel: "我的职责",
-      value: "UI/UX, user flows & merchant bidding dashboard",
-      zhValue: "UI/UX、用户流程与商家竞价看板",
+      value: "UI/UX design & user-flow mapping",
+      zhValue: "UI/UX 设计与用户流程梳理",
     },
     {
       label: "Context",
@@ -104,11 +117,10 @@ export const tmobileProject = {
     {
       date: "Winter 2026",
       zhDate: "2026 冬季",
-      title: "Design bidding and feedback",
-      zhTitle: "设计竞价与结果反馈",
-      body: "Bidding UX and the merchant dashboard connected budget, time slots, ZIP codes, creative assets, and campaign results.",
-      zhBody:
-        "围绕竞价体验和商家看板，连接预算、时段、邮编、创意素材与广告计划结果。",
+      title: "Connect the service system",
+      zhTitle: "串联服务系统",
+      body: "The integrated prototype connected ad creation, automated bidding, review, gateway delivery, and coupon saving.",
+      zhBody: "集成原型串联广告创作、自动竞价、审核、网关投放与优惠券保存。",
     },
     {
       date: "Final review",

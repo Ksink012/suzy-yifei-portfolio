@@ -325,14 +325,49 @@ function Project({ item, lang, onClose }) {
           </dl>
         )}
 
+        {item.composition && (
+          <section className="case-system" aria-labelledby="case-system-title">
+            <p className="eyebrow">
+              SYSTEM OVERVIEW /{" "}
+              {lang === "zh" ? "项目构成" : "PROJECT COMPOSITION"}
+            </p>
+            <h3 id="case-system-title">
+              {lang === "zh"
+                ? "从商家平台，到家庭网关，再到线下消费"
+                : "From merchant platform to home gateway to local store"}
+            </h3>
+            <p>
+              {lang === "zh"
+                ? "将广告创作、自动竞价与内容审核接入实体网关屏幕，消费者扫码保存优惠，连接到之后的到店消费。"
+                : "Ad creation, automated bidding, and content review feed a physical gateway screen. Customers scan and save offers for a later store visit."}
+            </p>
+            <ol>
+              {item.composition.map((part) => (
+                <li key={part.en}>{lang === "zh" ? part.zh : part.en}</li>
+              ))}
+            </ol>
+          </section>
+        )}
         {item.images ? (
           <>
-            <div className="gallery-main">
+            <div
+              className={`gallery-main ${item.composition && index === 0 ? "gallery-project-poster" : ""}`}
+            >
               <img
                 src={item.images[index]}
                 alt={`${item.name} - ${index + 1}`}
               />
             </div>
+            {item.composition && index === 0 && (
+              <a
+                className="poster-original text-link"
+                href={item.images[0]}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {lang === "zh" ? "打开完整海报 ↗" : "Open full poster ↗"}
+              </a>
+            )}
             {item.imageCaptions?.[index] && (
               <p className="gallery-caption" aria-live="polite">
                 {lang === "zh"
