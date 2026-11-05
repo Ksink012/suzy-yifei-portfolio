@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Box, Camera, Color, Mesh, Program, Renderer, Transform } from "ogl";
 import "./pixel-entrance.css";
 import PixelParticles from "./PixelParticles.jsx";
@@ -30,6 +31,13 @@ const fragment = `
 
 export default function PixelEntrance({ lang }) {
   const host = useRef(null);
+  const entrance = useRef(null);
+  const [morphed, setMorphed] = useState(false);
+  const [navigationExpanded, setNavigationExpanded] = useState(false);
+  const { scrollYProgress } = useScroll({
+    target: entrance,
+    offset: ["start start", "end start"],
+  });
   const controls = useRef({
     yaw: 0.65,
     pitch: -0.38,
@@ -42,11 +50,23 @@ export default function PixelEntrance({ lang }) {
     pointerY: 0,
     pointerActive: false,
     burst: 0,
+    morph: 0,
+    navReady: false,
+    navigationForced: false,
   });
   const [expanded, setExpanded] = useState(false);
   const [paused, setPaused] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const zh = lang === "zh";
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const c = controls.current;
+    c.morph = Math.max(0, Math.min(1, (value - 0.04) / 0.23));
+    const ready = value >= 0.2;
+    if (ready !== c.navReady) {
+      c.navReady = ready;
+      setMorphed(ready);
+    }
+  });
 
   useEffect(() => {
     const node = host.current;
@@ -124,6 +144,54 @@ export default function PixelEntrance({ lang }) {
       [-0.6, -2.5, 0.2],
       [0.5, 2.4, -0.8],
     ].forEach((p, i) => add(...p, i % 2 ? 2 : 3, i + 1));
+    const forms = [[], [], []];
+    // Three real voxel targets: gateway, open pages, and a letterform.
+    for (let y = -3; y <= 3; y++)
+      for (let x = -2; x <= 2; x++) {
+        if (
+          Math.abs(x) === 2 ||
+          Math.abs(y) === 3 ||
+          y === 1 ||
+          (y === -1 && Math.abs(x) < 2)
+        )
+          forms[0].push([x * 0.27 - 2.65, y * 0.27, 0]);
+      }
+    for (let side of [-1, 1])
+      for (let x = 0; x <= 3; x++)
+        for (let y = -2; y <= 2; y++) {
+          if (x === 0 || x === 3 || Math.abs(y) === 2)
+            forms[1].push([
+              side * x * 0.25,
+              y * 0.25 + Math.abs(x) * 0.065,
+              -Math.abs(x) * 0.07,
+            ]);
+        }
+    const letter = [
+      "01110",
+      "11011",
+      "11011",
+      "11111",
+      "11011",
+      "11011",
+      "11011",
+    ];
+    letter.forEach((row, y) =>
+      [...row].forEach((cell, x) => {
+        if (cell === "1")
+          forms[2].push([(x - 2) * 0.27 + 2.65, (3 - y) * 0.27, 0]);
+      }),
+    );
+    blocks.forEach((block, i) => {
+      const group = i % 3;
+      const points = forms[group];
+      const j = Math.floor(i / 3);
+      const target = points[j % points.length];
+      block.target = [
+        target[0],
+        target[1],
+        target[2] - Math.floor(j / points.length) * 0.24,
+      ];
+    });
     const resize = () => {
       const size = Math.max(1, Math.round(node.clientWidth / 3));
       renderer.setSize(size, size);
@@ -139,7 +207,8 @@ export default function PixelEntrance({ lang }) {
       frame = 0,
       last = 0,
       time = 0,
-      expansion = 0;
+      expansion = 0,
+      morph = 0;
     let rotationY = controls.current.yaw,
       rotationX = controls.current.pitch;
     const visibilityObserver = new IntersectionObserver(
@@ -164,15 +233,26 @@ export default function PixelEntrance({ lang }) {
       rotationX += (c.pitch - rotationX) * 0.12;
       expansion +=
         ((c.expanded ? 1 : 0) - expansion) * (reducedMotion.matches ? 1 : 0.06);
-      sculpture.rotation.set(rotationX, rotationY, Math.sin(time * 0.4) * 0.04);
-      sculpture.position.y = Math.sin(time * 0.9) * 0.18;
-      blocks.forEach(({ mesh, x, y, z, phase }) => {
+      morph +=
+        ((c.navigationForced ? 1 : c.morph) - morph) *
+        (reducedMotion.matches ? 1 : 0.075);
+      sculpture.rotation.set(
+        rotationX * (1 - morph),
+        rotationY * (1 - morph),
+        Math.sin(time * 0.4) * 0.04 * (1 - morph),
+      );
+      sculpture.position.y = Math.sin(time * 0.9) * 0.18 * (1 - morph);
+      blocks.forEach(({ mesh, x, y, z, phase, target }) => {
         const distance = 1 + expansion * 0.7;
         mesh.position.set(
-          x * distance,
-          y * distance + (phase ? Math.sin(time + phase) * 0.13 : 0),
-          z * distance,
+          x * distance * (1 - morph) + target[0] * morph,
+          (y * distance + (phase ? Math.sin(time + phase) * 0.13 : 0)) *
+            (1 - morph) +
+            target[1] * morph,
+          z * distance * (1 - morph) + target[2] * morph,
         );
+        const size = 1 - morph * 0.45;
+        mesh.scale.set(size, size, size);
       });
       renderer.render({ scene, camera });
     };
@@ -203,6 +283,7 @@ export default function PixelEntrance({ lang }) {
   };
   return (
     <section
+      ref={entrance}
       id="entrance"
       className="pixel-entrance"
       aria-label={zh ? "互动像素入场" : "Interactive pixel entrance"}
@@ -229,7 +310,13 @@ export default function PixelEntrance({ lang }) {
         </div>
         <div className="pixel-center">
           <p className="pixel-title">
-            {zh ? "从互动开始。" : "Start with an interaction."}
+            {morphed || navigationExpanded
+              ? zh
+                ? "选择一个方向。"
+                : "Choose a direction."
+              : zh
+                ? "从互动开始。"
+                : "Start with an interaction."}
           </p>
           <div
             ref={host}
@@ -286,7 +373,48 @@ export default function PixelEntrance({ lang }) {
               </div>
             )}
           </div>
+          <motion.nav
+            className="pixel-work-nav"
+            aria-hidden={!(morphed || navigationExpanded)}
+            aria-label={zh ? "像素作品导航" : "Pixel work navigation"}
+            style={{
+              opacity: morphed || navigationExpanded ? 1 : 0,
+              pointerEvents: morphed || navigationExpanded ? "auto" : "none",
+            }}
+            animate={{ opacity: morphed || navigationExpanded ? 1 : 0 }}
+          >
+            {[
+              ["#work", "Systems", "系统与体验"],
+              ["#visual-archive", "Visual work", "视觉作品"],
+              ["#experiment-title", "Code", "代码探索"],
+            ].map(([url, en, cn]) => (
+              <a
+                href={url}
+                key={url}
+                tabIndex={morphed || navigationExpanded ? 0 : -1}
+              >
+                {zh ? cn : en}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </motion.nav>
           <div className="pixel-interactions">
+            <button
+              aria-pressed={navigationExpanded}
+              onClick={() => {
+                const next = !navigationExpanded;
+                controls.current.navigationForced = next;
+                setNavigationExpanded(next);
+              }}
+            >
+              {navigationExpanded
+                ? zh
+                  ? "返回装置"
+                  : "Back to sculpture"
+                : zh
+                  ? "作品导航"
+                  : "Work navigation"}
+            </button>
             <span>{zh ? "拖动旋转" : "Drag to rotate"}</span>
             <button aria-pressed={expanded} onClick={toggleExpansion}>
               {zh

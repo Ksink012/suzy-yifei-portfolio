@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./project-showcase.css";
 import TMobileStory from "./TMobileStory";
 export { tmobileProject } from "./tmobile-case";
@@ -50,6 +50,25 @@ function Artwork({ project, index, lang, onProject }) {
             <button onClick={() => onProject(project)}>{project.name}</button>
           </h3>
           <p>{zh ? project.zh : project.category}</p>
+          {["alphabet", "keyboard", "silken"].includes(project.id) && (
+            <button
+              className="artwork-interaction"
+              onClick={() => onProject(project)}
+            >
+              {project.id === "keyboard"
+                ? zh
+                  ? "移动取景框"
+                  : "Inspect the photograph"
+                : project.id === "silken"
+                  ? zh
+                    ? "展开书页"
+                    : "Unfold the pages"
+                  : zh
+                    ? "翻阅书页"
+                    : "Browse the book"}{" "}
+              ↗
+            </button>
+          )}
         </div>
       </div>
     </article>
@@ -64,6 +83,39 @@ export default function ProjectShowcase({
 }) {
   const [filter, setFilter] = useState("all");
   const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    const navigate = () => {
+      if (
+        ["#work", "#visual-archive", "#experiment-title"].includes(
+          window.location.hash,
+        )
+      ) {
+        setFilter("all");
+        requestAnimationFrame(() =>
+          document
+            .getElementById(window.location.hash.slice(1))
+            ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
+      }
+    };
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  useEffect(() => {
+    if (
+      filter !== "all" ||
+      !["#work", "#visual-archive", "#experiment-title"].includes(
+        window.location.hash,
+      )
+    )
+      return;
+    const frame = requestAnimationFrame(() =>
+      document
+        .getElementById(window.location.hash.slice(1))
+        ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [filter]);
   const zh = lang === "zh";
   const text = (en, cn) => (zh ? cn : en);
   const selected = [visual[0], visual[1], visual[2]];

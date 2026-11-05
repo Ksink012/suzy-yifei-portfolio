@@ -46,3 +46,7 @@ Desktop and 390px layouts; image aspect ratios; all archive items reachable; all
 The final page uses fewer small labels, retains the original wordmark, and introduces the personal name directly. Large artwork pairings replace small uniform thumbnails; code experiments remain documented work rather than invented UI demonstrations. About/contact sections remain visible without IntersectionObserver gates.
 
 Verified desktop and 390px behavior: all archive items, filters, project sources, case poster, gallery navigation, Escape, bilingual text, email target, page width and browser errors. Lusion is a content/positioning reference only: its full animation did not finish loading during research.
+
+## Approved interactive extensions
+
+All four later concepts were explicitly approved by the user. Each interaction serves the content: voxel navigation connects the entrance to work categories; an ad journey explains the service; original pages/photos receive medium-specific inspection; a process perspective exposes genuine team artifacts and recorded contribution. Motion is limited to the existing sculptural/scroll narrative, one moving demonstration ad and page transitions. Keyboard alternatives and reduced-motion handling remain available.

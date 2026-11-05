@@ -9,6 +9,7 @@ import {
 } from "motion/react";
 import { tmobileProject } from "./tmobile-case";
 import "./tmobile-story.css";
+import CampaignJourney from "./CampaignJourney";
 
 const poster = "/work/tmobile/final-project-poster.webp";
 
@@ -212,6 +213,7 @@ export default function TMobileStory({ lang, onProject }) {
           />
         </div>
       </div>
+      <CampaignJourney lang={lang} />
       <div className="story-handoff">
         <div>
           <p className="eyebrow">T-MOBILE / FROM ROUTER TO REVENUE</p>

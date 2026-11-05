@@ -6,6 +6,9 @@ import "./portfolio.css";
 import PixelEntrance from "./PixelEntrance.jsx";
 import ProjectShowcase from "./ProjectShowcase.jsx";
 import "./editorial.css";
+import "./portfolio-interactions.css";
+import VisualExperience from "./VisualExperience";
+import TMobileProcess from "./TMobileProcess";
 
 const imgs = (name, n, start = 0) =>
   Array.from({ length: n }, (_, i) => `/work/${name}-${i + start}.webp`);
@@ -276,6 +279,7 @@ const translations = {
 function Project({ item, lang, onClose }) {
   const ref = useRef(null),
     [index, setIndex] = useState(0),
+    [perspective, setPerspective] = useState("outcome"),
     t = translations[lang];
   useEffect(() => {
     ref.current.showModal();
@@ -297,7 +301,7 @@ function Project({ item, lang, onClose }) {
         if (e.target === e.currentTarget) onClose();
       }}
       onKeyDown={(e) => {
-        if (!item.images) return;
+        if (!item.images || e.target instanceof HTMLInputElement) return;
         if (e.key === "ArrowRight") move(1);
         if (e.key === "ArrowLeft") move(-1);
       }}
@@ -316,196 +320,276 @@ function Project({ item, lang, onClose }) {
         </div>
         <h2 id="project-title">{item.name}</h2>
         <p className="dialog-desc">{lang === "zh" ? item.cn : item.desc}</p>
-        {item.facts && (
-          <dl className="case-facts">
-            {item.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{lang === "zh" ? f.zhLabel : f.label}</dt>
-                <dd>{lang === "zh" ? f.zhValue : f.value}</dd>
-              </div>
+        {item.id === "tmobile" && (
+          <div
+            className="perspective-tabs"
+            role="tablist"
+            aria-label={lang === "zh" ? "案例视角" : "Case perspective"}
+          >
+            {[
+              ["outcome", "Final experience", "最终效果"],
+              ["process", "Design process", "设计过程"],
+            ].map(([key, en, cn]) => (
+              <button
+                key={key}
+                id={`perspective-${key}`}
+                role="tab"
+                aria-selected={perspective === key}
+                aria-controls="perspective-panel"
+                tabIndex={perspective === key ? 0 : -1}
+                onKeyDown={(e) => {
+                  if (
+                    !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)
+                  )
+                    return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const next =
+                    e.key === "Home"
+                      ? "outcome"
+                      : e.key === "End"
+                        ? "process"
+                        : perspective === "outcome"
+                          ? "process"
+                          : "outcome";
+                  setPerspective(next);
+                  e.currentTarget.parentElement
+                    .querySelector(`#perspective-${next}`)
+                    ?.focus();
+                }}
+                onClick={() => setPerspective(key)}
+              >
+                {lang === "zh" ? cn : en}
+              </button>
             ))}
-          </dl>
+          </div>
         )}
+        <div
+          id="perspective-panel"
+          role={item.id === "tmobile" ? "tabpanel" : undefined}
+          aria-labelledby={
+            item.id === "tmobile" ? `perspective-${perspective}` : undefined
+          }
+        >
+          {perspective === "process" ? (
+            <TMobileProcess item={item} lang={lang} />
+          ) : (
+            <>
+              {item.facts && (
+                <dl className="case-facts">
+                  {item.facts.map((f) => (
+                    <div key={f.label}>
+                      <dt>{lang === "zh" ? f.zhLabel : f.label}</dt>
+                      <dd>{lang === "zh" ? f.zhValue : f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
-        {item.composition && (
-          <section className="case-system" aria-labelledby="case-system-title">
-            <p className="eyebrow">
-              SYSTEM OVERVIEW /{" "}
-              {lang === "zh" ? "项目构成" : "PROJECT COMPOSITION"}
-            </p>
-            <h3 id="case-system-title">
-              {lang === "zh"
-                ? "从商家平台，到家庭网关，再到线下消费"
-                : "From merchant platform to home gateway to local store"}
-            </h3>
-            <p>
-              {lang === "zh"
-                ? "将广告创作、自动竞价与内容审核接入实体网关屏幕，消费者扫码保存优惠，连接到之后的到店消费。"
-                : "Ad creation, automated bidding, and content review feed a physical gateway screen. Customers scan and save offers for a later store visit."}
-            </p>
-            <ol>
-              {item.composition.map((part) => (
-                <li key={part.en}>{lang === "zh" ? part.zh : part.en}</li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {item.images ? (
-          <>
-            <div
-              className={`gallery-main ${item.composition && index === 0 ? "gallery-project-poster" : ""}`}
-            >
-              <img
-                src={item.images[index]}
-                alt={`${item.name} - ${index + 1}`}
-              />
-            </div>
-            {item.composition && index === 0 && (
-              <a
-                className="poster-original text-link"
-                href={item.images[0]}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {lang === "zh" ? "打开完整海报 ↗" : "Open full poster ↗"}
-              </a>
-            )}
-            {item.imageCaptions?.[index] && (
-              <p className="gallery-caption" aria-live="polite">
-                {lang === "zh"
-                  ? item.imageCaptions[index].zh
-                  : item.imageCaptions[index].en}
-              </p>
-            )}
-            <div className="gallery-controls">
-              <button
-                onClick={() => move(-1)}
-                disabled={item.images.length < 2}
-                aria-label={t.prev}
-              >
-                ←
-              </button>
-              <span aria-live="polite">
-                {index + 1} / {item.images.length}
-              </span>
-              <button
-                onClick={() => move(1)}
-                disabled={item.images.length < 2}
-                aria-label={t.next}
-              >
-                →
-              </button>
-            </div>
-            <div className="thumbnails" aria-label={t.gallery}>
-              {item.images.map((src, i) => (
-                <button
-                  key={src}
-                  className={index === i ? "active" : ""}
-                  aria-label={`${t.gallery} ${i + 1}`}
-                  aria-pressed={index === i}
-                  onClick={() => setIndex(i)}
+              {item.composition && (
+                <section
+                  className="case-system"
+                  aria-labelledby="case-system-title"
                 >
-                  <img src={src} alt="" loading="lazy" />
-                </button>
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className={`code-detail ${item.tone}`}>
-            <span className="code-symbol" aria-hidden="true">
-              {item.symbol}
-            </span>
-            <h3>{t.inside}</h3>
-            <p>{lang === "zh" ? item.cnDetail : item.detail}</p>
-            <div className="stack">
-              {item.stack.map((s) => (
-                <span key={s}>{s}</span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {item.timeline && (
-          <section
-            className="case-process"
-            aria-labelledby="case-timeline-title"
-          >
-            <p className="eyebrow">
-              01 / {lang === "zh" ? "项目过程" : "PROJECT PROCESS"}
-            </p>
-            <h3 id="case-timeline-title">
-              {lang === "zh" ? "从探索到交付" : "From exploration to delivery"}
-            </h3>
-            <ol className="case-timeline">
-              {item.timeline.map((step) => (
-                <li key={step.title}>
-                  <span>{lang === "zh" ? step.zhDate : step.date}</span>
-                  <h4>{lang === "zh" ? step.zhTitle : step.title}</h4>
-                  <p>{lang === "zh" ? step.zhBody : step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {item.workflow && (
-          <section className="case-process" aria-labelledby="case-flow-title">
-            <p className="eyebrow">
-              02 / {lang === "zh" ? "服务流程" : "SERVICE FLOW"}
-            </p>
-            <h3 id="case-flow-title">
-              {lang === "zh"
-                ? "连接商家、屏幕与消费者"
-                : "Connecting merchants, screens, and customers"}
-            </h3>
-            <ol className="case-workflow">
-              {item.workflow.map((step, i) => (
-                <li key={step.title}>
-                  <span>
-                    {String(i + 1).padStart(2, "0")} /{" "}
-                    {lang === "zh" ? step.zhActor : step.actor}
+                  <p className="eyebrow">
+                    SYSTEM OVERVIEW /{" "}
+                    {lang === "zh" ? "项目构成" : "PROJECT COMPOSITION"}
+                  </p>
+                  <h3 id="case-system-title">
+                    {lang === "zh"
+                      ? "从商家平台，到家庭网关，再到线下消费"
+                      : "From merchant platform to home gateway to local store"}
+                  </h3>
+                  <p>
+                    {lang === "zh"
+                      ? "将广告创作、自动竞价与内容审核接入实体网关屏幕，消费者扫码保存优惠，连接到之后的到店消费。"
+                      : "Ad creation, automated bidding, and content review feed a physical gateway screen. Customers scan and save offers for a later store visit."}
+                  </p>
+                  <ol>
+                    {item.composition.map((part) => (
+                      <li key={part.en}>{lang === "zh" ? part.zh : part.en}</li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+              {item.images ? (
+                <>
+                  {["alphabet", "keyboard", "silken"].includes(item.id) ? (
+                    <VisualExperience
+                      item={item}
+                      index={index}
+                      onIndex={setIndex}
+                      lang={lang}
+                    />
+                  ) : (
+                    <div
+                      className={`gallery-main ${item.composition && index === 0 ? "gallery-project-poster" : ""}`}
+                    >
+                      <img
+                        src={item.images[index]}
+                        alt={`${item.name} - ${index + 1}`}
+                      />
+                    </div>
+                  )}
+                  {item.composition && index === 0 && (
+                    <a
+                      className="poster-original text-link"
+                      href={item.images[0]}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {lang === "zh" ? "打开完整海报 ↗" : "Open full poster ↗"}
+                    </a>
+                  )}
+                  {item.imageCaptions?.[index] && (
+                    <p className="gallery-caption" aria-live="polite">
+                      {lang === "zh"
+                        ? item.imageCaptions[index].zh
+                        : item.imageCaptions[index].en}
+                    </p>
+                  )}
+                  <div className="gallery-controls">
+                    <button
+                      onClick={() => move(-1)}
+                      disabled={item.images.length < 2}
+                      aria-label={t.prev}
+                    >
+                      ←
+                    </button>
+                    <span aria-live="polite">
+                      {index + 1} / {item.images.length}
+                    </span>
+                    <button
+                      onClick={() => move(1)}
+                      disabled={item.images.length < 2}
+                      aria-label={t.next}
+                    >
+                      →
+                    </button>
+                  </div>
+                  <div className="thumbnails" aria-label={t.gallery}>
+                    {item.images.map((src, i) => (
+                      <button
+                        key={src}
+                        className={index === i ? "active" : ""}
+                        aria-label={`${t.gallery} ${i + 1}`}
+                        aria-pressed={index === i}
+                        onClick={() => setIndex(i)}
+                      >
+                        <img src={src} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className={`code-detail ${item.tone}`}>
+                  <span className="code-symbol" aria-hidden="true">
+                    {item.symbol}
                   </span>
-                  <h4>{lang === "zh" ? step.zhTitle : step.title}</h4>
-                  <p>{lang === "zh" ? step.zhBody : step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {item.caseStudy && (
-          <div className="case-study">
-            {item.caseStudy.map((section) => (
-              <section key={section.heading}>
-                <h3>{lang === "zh" ? section.zhHeading : section.heading}</h3>
-                <p>{lang === "zh" ? section.zhBody : section.body}</p>
-              </section>
-            ))}
-          </div>
-        )}
-        {item.sources ? (
-          <div className="case-sources">
-            {item.sources.map((link) => (
-              <a
-                className="text-link"
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {lang === "zh" && link.zhLabel ? link.zhLabel : link.label} ↗
-              </a>
-            ))}
-          </div>
-        ) : (
-          <a
-            className="text-link"
-            href={item.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t.source}
-            <span aria-hidden="true">↗</span>
-          </a>
-        )}
+                  <h3>{t.inside}</h3>
+                  <p>{lang === "zh" ? item.cnDetail : item.detail}</p>
+                  <div className="stack">
+                    {item.stack.map((s) => (
+                      <span key={s}>{s}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {item.timeline && (
+                <section
+                  className="case-process"
+                  aria-labelledby="case-timeline-title"
+                >
+                  <p className="eyebrow">
+                    01 / {lang === "zh" ? "项目过程" : "PROJECT PROCESS"}
+                  </p>
+                  <h3 id="case-timeline-title">
+                    {lang === "zh"
+                      ? "从探索到交付"
+                      : "From exploration to delivery"}
+                  </h3>
+                  <ol className="case-timeline">
+                    {item.timeline.map((step) => (
+                      <li key={step.title}>
+                        <span>{lang === "zh" ? step.zhDate : step.date}</span>
+                        <h4>{lang === "zh" ? step.zhTitle : step.title}</h4>
+                        <p>{lang === "zh" ? step.zhBody : step.body}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+              {item.workflow && (
+                <section
+                  className="case-process"
+                  aria-labelledby="case-flow-title"
+                >
+                  <p className="eyebrow">
+                    02 / {lang === "zh" ? "服务流程" : "SERVICE FLOW"}
+                  </p>
+                  <h3 id="case-flow-title">
+                    {lang === "zh"
+                      ? "连接商家、屏幕与消费者"
+                      : "Connecting merchants, screens, and customers"}
+                  </h3>
+                  <ol className="case-workflow">
+                    {item.workflow.map((step, i) => (
+                      <li key={step.title}>
+                        <span>
+                          {String(i + 1).padStart(2, "0")} /{" "}
+                          {lang === "zh" ? step.zhActor : step.actor}
+                        </span>
+                        <h4>{lang === "zh" ? step.zhTitle : step.title}</h4>
+                        <p>{lang === "zh" ? step.zhBody : step.body}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+              {item.caseStudy && (
+                <div className="case-study">
+                  {item.caseStudy.map((section) => (
+                    <section key={section.heading}>
+                      <h3>
+                        {lang === "zh" ? section.zhHeading : section.heading}
+                      </h3>
+                      <p>{lang === "zh" ? section.zhBody : section.body}</p>
+                    </section>
+                  ))}
+                </div>
+              )}
+              {item.sources ? (
+                <div className="case-sources">
+                  {item.sources.map((link) => (
+                    <a
+                      className="text-link"
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {lang === "zh" && link.zhLabel
+                        ? link.zhLabel
+                        : link.label}{" "}
+                      ↗
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <a
+                  className="text-link"
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.source}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </dialog>
   );
