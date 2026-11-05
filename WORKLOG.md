@@ -67,3 +67,11 @@
 
 ## 2026-11-05 Restore poster colors
 - Removed inherited grayscale from the featured final project poster. Original magenta artwork remains intact; entrance and surrounding UI retain their existing palette.
+
+## 2026-11-05 Layered T-Mobile scrolling story
+- Replaced framed poster feature with full-width scroll-driven composition using Motion motion values.
+- Native SVG clipping separates the original gateway, city artwork and offer into individual layers without recreating source artwork. Title, orbit, device and offer have distinct scroll trajectories.
+- First phase introduces the project; the gateway moves aside before the connected-service flow appears. Full original poster remains in case details.
+- Preserved magenta, black-and-white entrance and other portfolio sections. Reduced-motion preference presents a static expanded layout. No wheel capture or scroll hijacking.
+- Browser tested desktop and 390 px through start, middle and service phases; adjusted timing to avoid text over gateway and removed city crop borders.
+- Final browser checks: no console errors or page overflow; case CTA opens original full-color poster, Escape returns, English content switches correctly.

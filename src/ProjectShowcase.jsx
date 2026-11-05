@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./project-showcase.css";
 
-import { tmobileProject } from "./tmobile-case";
+import TMobileStory from "./TMobileStory";
 export { tmobileProject } from "./tmobile-case";
 
 export default function ProjectShowcase({
@@ -54,60 +54,7 @@ export default function ProjectShowcase({
         </div>
         {filter !== "design" && (
           <>
-            <article className="featured-project">
-              <div className="featured-copy">
-                <p className="eyebrow">
-                  {text("In collaboration with T-Mobile", "与 T-Mobile 合作")}
-                </p>
-                <h3>
-                  T-Mobile
-                  <span>
-                    {text("From Router to Revenue", "从家庭网关到本地广告服务")}
-                  </span>
-                </h3>
-                <p>
-                  {text(
-                    "Connecting merchant creation, campaign bidding, and customer offers in one advertising journey.",
-                    "串联商家创作、投放竞价与消费者优惠，梳理完整的广告服务体验。",
-                  )}
-                </p>
-                <dl className="project-facts">
-                  {tmobileProject.facts.slice(0, 2).map((f) => (
-                    <div key={f.label}>
-                      <dt>{zh ? f.zhLabel : f.label}</dt>
-                      <dd>{zh ? f.zhValue : f.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <button
-                  className="project-action"
-                  onClick={() => onProject(tmobileProject)}
-                >
-                  {text("Explore the project", "查看项目案例")}
-                  <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-              <button
-                className="featured-screen featured-poster"
-                onClick={() => onProject(tmobileProject)}
-                aria-label={text("Open T-Mobile project", "打开 T-Mobile 项目")}
-              >
-                <img
-                  src="/work/tmobile/final-project-poster.webp"
-                  alt={text(
-                    "From Router to Revenue — final project overview poster",
-                    "From Router to Revenue 项目最终总览海报",
-                  )}
-                  fetchPriority="high"
-                />
-                <span className="screen-caption">
-                  {text(
-                    "Final project poster / System overview",
-                    "最终项目海报 / 系统总览",
-                  )}
-                </span>
-              </button>
-            </article>
+            <TMobileStory lang={lang} onProject={onProject} />
             <div className="project-list-label">
               <h3>{text("More projects", "更多项目")}</h3>
               <p>
