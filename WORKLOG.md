@@ -64,3 +64,6 @@
 - Added system composition summary before gallery; restored homepage role to UI/UX and user-flow mapping.
 - Preserved monochrome homepage treatment and original poster colors in detail view.
 - Verified browser: poster is first, dashboard last, six system modules, no console errors; 390 px poster keeps original aspect ratio without horizontal overflow; Chinese switch and Escape close pass.
+
+## 2026-11-05 Restore poster colors
+- Removed inherited grayscale from the featured final project poster. Original magenta artwork remains intact; entrance and surrounding UI retain their existing palette.
